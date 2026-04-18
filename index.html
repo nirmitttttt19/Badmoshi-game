@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Your Path 💌</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeIn 0.8s ease;
+    }
+
+    h2 {
+      color: #ff4d6d;
+      min-height: 80px;
+      line-height: 1.5;
+      white-space: pre-line; /* preserves spacing and line breaks */
+    }
+
+    #options {
+      margin-top: 20px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.25s ease;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: slideUp 0.4s forwards;
+    }
+
+    button:hover {
+      background: #ff1e4d;
+      transform: scale(1.04);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2 id="question"></h2>
+  <div id="options"></div>
+</div>
+
+<script>
+  const story = {
+    start: {
+      text: "Hey... can we play a small game? 💭",
+      options: [
+        { text: "Okay 😊", next: "q1" },
+        { text: "What is this? 😒", next: "q1" }
+      ]
+    },
+    q1: {
+      text: "Do you think I'm annoying sometimes? 😅",
+      options: [
+        { text: "Yes 🙄", next: "q2" },
+        { text: "No ❤️", next: "q2" }
+      ]
+    },
+    q2: {
+      text: "Do you think I care about you? 💖",
+      options: [
+        { text: "Yes", next: "q3" },
+        { text: "Not sure", next: "q3" }
+      ]
+    },
+    q3: {
+      text: "One last question... Will you hear me out? 🥺",
+      options: [
+        { text: "Okay...", next: "end" },
+        { text: "Fine", next: "end" }
+      ]
+    },
+    end: {
+      text: "I'm really sorry for making you spend your night alone... 💔\n\nI was low on sleep, yaar. I hope you understand.\n\nCan we have ice cream together? 🥺❤️",
+      options: []
+    }
+  };
+
+  const questionEl = document.getElementById("question");
+  const optionsEl = document.getElementById("options");
+
+  function typeText(text, element, speed = 30) {
+    element.textContent = "";
+    let i = 0;
+
+    function typing() {
+      if (i < text.length) {
+        element.textContent += text[i];
+        i++;
+        setTimeout(typing, speed);
+      }
+    }
+
+    typing();
+  }
+
+  function loadScene(sceneKey) {
+    const scene = story[sceneKey];
+    typeText(scene.text, questionEl);
+    optionsEl.innerHTML = "";
+
+    scene.options.forEach((option, index) => {
+      const btn = document.createElement("button");
+      btn.innerText = option.text;
+      btn.style.animationDelay = `${index * 0.15}s`;
+      btn.onclick = () => loadScene(option.next);
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  loadScene("start");
+</script>
+
+</body>
+</html>
